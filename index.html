@@ -709,7 +709,7 @@
           </div>
           <div class="setting-row">
             <label for="voice-select">朗讀聲音
-              <span class="hint" id="voice-hint">自動（推薦）</span>
+              <span class="hint" id="voice-hint">手機系統預設</span>
             </label>
             <span style="display:flex;gap:8px;flex-wrap:wrap">
               <select id="voice-select" aria-label="選擇朗讀聲音"></select>
@@ -998,7 +998,7 @@ function normLang(lang) { return String(lang || "").replace(/_/g, "-").toLowerCa
 function voiceScore(voice, accent) {
 var lang = normLang(voice.lang);
 if (lang.indexOf("en")!== 0) return -Infinity;
-var name = String(voice.name || "").toLowerCase();
+var name = (String(voice.name || "") + " " + String(voice.voiceURI || "")).toLowerCase();
 var score = 0;
 if (lang === "en-" + accent) score += 160;
 else if (lang === "en-gb" || lang === "en-us") score += 55;
@@ -1027,12 +1027,12 @@ return true;
 .sort(function (a, b) { return voiceScore(b, accent) - voiceScore(a, accent) || a.name.localeCompare(b.name);});
 }
 function pickVoice() {
+// voiceURI "" = 手機系統預設：不指定聲音，只給語言，讓裝置用系統設定裡選的聲音
+if (!settings.voiceURI) return null;
 var voices = englishVoices(settings.accent);
-if (settings.voiceURI) {
+if (settings.voiceURI === "__auto__") return voices[0] || null;
 var chosen = voices.filter(function (v) { return v.voiceURI === settings.voiceURI;})[0];
-if (chosen) return chosen;
-}
-return voices[0] || null;
+return chosen || null;
 }
 function cleanForSpeech(text) {
 var s = String(text || "")
@@ -1082,7 +1082,7 @@ if (synth.speaking || synth.pending) {
 }
 }
 function voiceQualityLabel(voice) {
-var name = String(voice.name || "").toLowerCase();
+var name = (String(voice.name || "") + " " + String(voice.voiceURI || "")).toLowerCase();
 if (name.indexOf("premium") >= 0) return "Premium 高品質";
 if (name.indexOf("enhanced") >= 0) return "Enhanced 高品質";
 if (name.indexOf("siri") >= 0) return "Siri 高品質";
@@ -1094,10 +1094,14 @@ var sel = document.getElementById("voice-select");
 var hint = document.getElementById("voice-hint");
 var voices = englishVoices(settings.accent);
 sel.innerHTML = "";
-var auto = document.createElement("option");
-auto.value = "";
 var best = voices[0];
-auto.textContent = best? "自動：" + best.name + (voiceQualityLabel(best)? "（" + voiceQualityLabel(best) + "）": ""): "自動（裝置預設）";
+var sys = document.createElement("option");
+sys.value = "";
+sys.textContent = "手機系統預設（跟隨裝置設定）";
+sel.appendChild(sys);
+var auto = document.createElement("option");
+auto.value = "__auto__";
+auto.textContent = best? "自動挑選：" + best.name + (voiceQualityLabel(best)? "（" + voiceQualityLabel(best) + "）": ""): "自動挑選（無可用聲音）";
 sel.appendChild(auto);
 voices.forEach(function (v) {
 var o = document.createElement("option");
@@ -1105,10 +1109,10 @@ o.value = v.voiceURI;
 o.textContent = v.name + " · " + v.lang + (voiceQualityLabel(v)? " · " + voiceQualityLabel(v): "");
 sel.appendChild(o);
 });
-sel.value = settings.voiceURI && voices.some(function (v) { return v.voiceURI === settings.voiceURI;})? settings.voiceURI: "";
+sel.value = !settings.voiceURI || settings.voiceURI === "__auto__" || voices.some(function (v) { return v.voiceURI === settings.voiceURI;})? settings.voiceURI: "";
 var current = voices.filter(function (v) { return v.voiceURI === sel.value;})[0] || best;
-if (!best) hint.textContent = "裝置上找不到英文聲音，將用系統預設朗讀";
-else if (voiceQualityLabel(best) === "Compact 低品質" && !sel.value) hint.textContent = "目前只有低品質聲音，建議到系統設定下載 Enhanced 英文聲音";
+if (!sel.value) hint.textContent = "目前朗讀聲音：手機系統預設（" + (settings.accent === "gb"? "en-GB": "en-US") + "，跟隨裝置設定）";
+else if (!current) hint.textContent = "裝置上找不到英文聲音，將用系統預設朗讀";
 else hint.textContent = "目前朗讀聲音：" + current.name + "（" + current.lang + "）";
 }
 
