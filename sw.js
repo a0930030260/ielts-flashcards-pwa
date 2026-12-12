@@ -1,4 +1,4 @@
-const CACHE = 'ielts-flashcards-v3';
+const CACHE = 'ielts-flashcards-v4';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'privacy.html', 'data-1.js', 'data-2.js', 'data-3.js', 'data-4.js', 'data-5.js', 'data-6.js', 'data-7.js', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
