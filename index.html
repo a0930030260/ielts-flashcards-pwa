@@ -1,0 +1,1779 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>雅思單字片語卡片</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #edf0f2;
+        --surface: #ffffff;
+        --surface-2: #f4f7f8;
+        --ink: #17242f;
+        --muted: #5d6d7a;
+        --line: #d7dfe5;
+        --accent: #0b7285;
+        --accent-ink: #ffffff;
+        --amber: #b96f0e;
+        --coral: #cf4a26;
+        --green: #14784f;
+        --shadow: 0 14px 34px rgba(23, 36, 47, 0.13), 0 2px 8px rgba(23, 36, 47, 0.08);
+        --cat-academic: #4c5fd5;
+        --cat-collocation: #0b7285;
+        --cat-speaking: #b96f0e;
+        --cat-writing: #8e44ad;
+        --cat-topic: #14784f;
+        --radius: 18px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0e141a;
+          --surface: #18212a;
+          --surface-2: #1f2a35;
+          --ink: #e9eff4;
+          --muted: #97a9b8;
+          --line: #2b3844;
+          --accent: #35aec4;
+          --accent-ink: #08222a;
+          --amber: #e5a44a;
+          --coral: #f07a55;
+          --green: #3ec98c;
+          --shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.35);
+          --cat-academic: #8b9bff;
+          --cat-collocation: #35aec4;
+          --cat-speaking: #e5a44a;
+          --cat-writing: #c48ae0;
+          --cat-topic: #3ec98c;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans TC", -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, select, input { font: inherit; color: inherit; }
+      button { cursor: pointer; min-height: 2.5rem; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 20px 16px 48px; }
+
+      header.hero { padding: 8px 2px 4px; }
+      .hero h1 {
+        font-family: "Noto Serif TC", serif;
+        font-size: clamp(1.55rem, 5.4vw, 2.3rem);
+        font-weight: 900;
+        margin: 0 0 6px;
+        letter-spacing: 0.01em;
+      }
+      .hero h1 .en {
+        font-family: "Newsreader", serif;
+        font-weight: 600;
+        color: var(--accent);
+      }
+      .hero p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 38em; }
+      .hero p strong { color: var(--ink); }
+
+      .stats-strip {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin: 18px 0 14px;
+      }
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 10px 8px;
+        text-align: center;
+      }
+      .stat .num {
+        font-family: "Newsreader", serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
+      }
+      .stat .lbl { font-size: 0.78rem; color: var(--muted); }
+      .stat.hot .num { color: var(--coral); }
+      .stat.good .num { color: var(--green); }
+
+      .banner {
+        display: none;
+        border: 1px solid var(--amber);
+        color: var(--ink);
+        background: var(--surface);
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: 0.9rem;
+        margin-bottom: 14px;
+      }
+      .banner.show { display: block; }
+
+      nav.tabs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 5px;
+        margin-bottom: 16px;
+      }
+      nav.tabs button {
+        border: 0;
+        background: transparent;
+        border-radius: 10px;
+        padding: 9px 4px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--muted);
+        min-height: 2.75rem;
+      }
+      nav.tabs button[aria-selected="true"] {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 1px 5px rgba(23, 36, 47, 0.14);
+      }
+      nav.tabs .badge {
+        display: inline-block;
+        min-width: 1.35em;
+        padding: 0 0.32em;
+        margin-left: 0.3em;
+        border-radius: 999px;
+        background: var(--coral);
+        color: #fff;
+        font-size: 0.74rem;
+        line-height: 1.5;
+        vertical-align: 0.12em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .panel { display: none; }
+      .panel.active { display: block; }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+      .chip {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        border-radius: 999px;
+        padding: 7px 13px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 2.5rem;
+      }
+      .chip .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+      .chip .cnt { color: var(--muted); font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+      .chip[aria-pressed="true"] {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .chip[aria-pressed="true"] .cnt { color: inherit; opacity: 0.75; }
+
+      .search-row { display: flex; gap: 8px; margin-bottom: 14px; }
+      .search-row input[type="search"] {
+        flex: 1;
+        min-width: 0;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        border-radius: 12px;
+        padding: 10px 14px;
+        font-size: 1rem;
+        min-height: 2.75rem;
+      }
+      .search-row input::placeholder { color: var(--muted); }
+
+      .queue-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 10px;
+        font-size: 0.9rem;
+        color: var(--muted);
+        flex-wrap: wrap;
+      }
+      .queue-meta strong { color: var(--ink); }
+      .progress-track {
+        height: 8px;
+        border-radius: 999px;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        overflow: hidden;
+        margin-bottom: 14px;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: var(--accent);
+        border-radius: 999px;
+        transition: width 0.35s ease;
+      }
+
+      .card-scene { margin-bottom: 14px; }
+      .flashcard {
+        position: relative;
+        width: 100%;
+        cursor: pointer;
+        outline: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .flashcard:focus-visible { box-shadow: 0 0 0 3px var(--accent); border-radius: var(--radius); }
+      @keyframes flip-in {
+        from { transform: rotateY(72deg); opacity: 0.35; }
+        to { transform: rotateY(0deg); opacity: 1; }
+      }
+      .flashcard.animate .face { animation: flip-in 0.32s ease; }
+      @media (prefers-reduced-motion: reduce) {
+        .flashcard.animate .face { animation: none; }
+        .progress-fill { transition: none; }
+      }
+      .face {
+        position: relative;
+        min-height: 340px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 22px 22px 18px;
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .flashcard:not(.flipped) .face.front { display: flex; }
+      .flashcard.flipped .face.back { display: flex; }
+      .face::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 6px;
+        background: var(--card-cat, var(--accent));
+      }
+      .face .top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+        flex-wrap: wrap;
+      }
+      .cat-tag {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--card-cat, var(--accent));
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .cat-tag .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--card-cat, var(--accent)); }
+      .stage-tag { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+      .term {
+        font-family: "Newsreader", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(2rem, 8vw, 3.1rem);
+        line-height: 1.18;
+        margin: auto 0 6px;
+        overflow-wrap: break-word;
+      }
+      .term.long { font-size: clamp(1.55rem, 6vw, 2.3rem); }
+      .term.xlong { font-size: clamp(1.3rem, 5vw, 1.85rem); }
+      .phonetic { color: var(--muted); font-size: 1.05rem; margin-bottom: 4px; }
+      .phonetic .pos { font-style: italic; margin-left: 0.5em; }
+      .meaning {
+        font-size: clamp(1.45rem, 5.6vw, 2rem);
+        font-weight: 700;
+        line-height: 1.35;
+        margin: 6px 0 14px;
+      }
+      .example {
+        font-family: "Newsreader", Georgia, serif;
+        font-size: 1.18rem;
+        line-height: 1.5;
+        margin: 0 0 4px;
+      }
+      .example-zh { color: var(--muted); font-size: 0.95rem; margin: 0 0 10px; }
+      .note {
+        font-size: 0.92rem;
+        color: var(--muted);
+        border-top: 1px dashed var(--line);
+        padding-top: 10px;
+        margin-top: auto;
+      }
+      .face .spacer { flex: 1; }
+      .speak-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+      .speak-btn {
+        border: 1px solid var(--line);
+        background: var(--surface-2);
+        border-radius: 999px;
+        padding: 8px 16px;
+        font-weight: 700;
+        font-size: 0.92rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-height: 2.75rem;
+      }
+      .speak-btn:active { transform: scale(0.97); }
+      .speak-btn svg { width: 18px; height: 18px; flex: none; }
+      .flip-hint { color: var(--muted); font-size: 0.85rem; margin-top: 12px; }
+
+      .rate-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .rate-btn {
+        border: 1.5px solid;
+        background: var(--surface);
+        border-radius: 14px;
+        padding: 10px 4px 8px;
+        font-weight: 900;
+        font-size: 1.02rem;
+        min-height: 3.6rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1px;
+      }
+      .rate-btn small { font-weight: 500; font-size: 0.72rem; color: var(--muted); }
+      .rate-btn.forgot { border-color: var(--coral); color: var(--coral); }
+      .rate-btn.fuzzy { border-color: var(--amber); color: var(--amber); }
+      .rate-btn.known { border-color: var(--accent); color: var(--accent); }
+      .rate-btn.master { border-color: var(--green); color: var(--green); }
+      .rate-btn:active { transform: scale(0.97); }
+
+      .nav-row { display: flex; gap: 8px; flex-wrap: wrap; }
+      .nav-btn {
+        flex: 1;
+        min-width: 96px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-weight: 700;
+        min-height: 2.9rem;
+      }
+      .nav-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+      .nav-btn:disabled { opacity: 0.45; cursor: default; }
+
+      .empty-box {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 34px 22px;
+        text-align: center;
+        box-shadow: var(--shadow);
+      }
+      .empty-box h2 { font-family: "Noto Serif TC", serif; margin: 0 0 8px; font-size: 1.4rem; }
+      .empty-box p { color: var(--muted); margin: 0 auto 16px; max-width: 30em; }
+      .empty-box .nav-row { max-width: 420px; margin: 0 auto; }
+
+      .session-line { color: var(--muted); font-size: 0.88rem; margin-top: 12px; text-align: center; }
+      .session-line strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+      .lib-meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 10px; }
+      .lib-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      @media (min-width: 640px) { .lib-grid { grid-template-columns: 1fr 1fr; } }
+      .lib-item {
+        text-align: left;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-height: 3.4rem;
+        width: 100%;
+      }
+      .lib-item .t {
+        font-family: "Newsreader", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.12rem;
+        line-height: 1.3;
+        overflow-wrap: break-word;
+      }
+      .lib-item .m { color: var(--muted); font-size: 0.9rem; }
+      .lib-item .meta { display: flex; gap: 8px; align-items: center; font-size: 0.76rem; margin-top: 4px; flex-wrap: wrap; }
+      .lib-item .cat { font-weight: 700; display: inline-flex; gap: 5px; align-items: center; }
+      .lib-item .cat .dot { width: 8px; height: 8px; border-radius: 50%; }
+      .status { border-radius: 999px; padding: 1px 8px; border: 1px solid var(--line); color: var(--muted); }
+      .status.learning { color: var(--amber); border-color: var(--amber); }
+      .status.mastered { color: var(--green); border-color: var(--green); }
+      .status.due { color: var(--coral); border-color: var(--coral); font-weight: 700; }
+      .pager {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .pager .info { color: var(--muted); font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+      .pager button {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        border-radius: 12px;
+        padding: 10px 18px;
+        font-weight: 700;
+        min-height: 2.9rem;
+        min-width: 104px;
+      }
+      .pager button:disabled { opacity: 0.45; }
+
+      .card-box {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-bottom: 14px;
+      }
+      .card-box h2 {
+        font-family: "Noto Serif TC", serif;
+        font-size: 1.15rem;
+        margin: 0 0 12px;
+      }
+      .card-box p { color: var(--muted); font-size: 0.93rem; margin: 0 0 12px; }
+      .card-box p strong { color: var(--ink); }
+      .dist-row {
+        display: grid;
+        grid-template-columns: 92px 1fr 52px;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.9rem;
+        margin-bottom: 7px;
+      }
+      .dist-row .bar-track { height: 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+      .dist-row .bar { height: 100%; background: var(--accent); border-radius: 999px; min-width: 0; }
+      .dist-row .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+      .setting-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .setting-row label { font-weight: 700; }
+      .setting-row .hint { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+      select {
+        border: 1px solid var(--line);
+        background: var(--surface-2);
+        border-radius: 10px;
+        padding: 9px 12px;
+        min-height: 2.75rem;
+        max-width: 100%;
+      }
+      .segmented { display: inline-flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+      .segmented button {
+        border: 0;
+        background: var(--surface-2);
+        padding: 9px 18px;
+        font-weight: 700;
+        color: var(--muted);
+        min-height: 2.75rem;
+      }
+      .segmented button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+      .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+      .btn {
+        border: 1px solid var(--line);
+        background: var(--surface-2);
+        border-radius: 12px;
+        padding: 10px 18px;
+        font-weight: 700;
+        min-height: 2.9rem;
+      }
+      .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+      .btn.danger { color: var(--coral); border-color: var(--coral); background: var(--surface); }
+      .curve-line {
+        font-family: "Newsreader", serif;
+        font-size: 1.02rem;
+        text-align: center;
+        padding: 12px 8px;
+        background: var(--surface-2);
+        border: 1px dashed var(--line);
+        border-radius: 12px;
+        margin-bottom: 12px;
+        overflow-wrap: break-word;
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 18, 24, 0.55);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        z-index: 50;
+      }
+      .modal-backdrop.show { display: flex; }
+      .modal {
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 24px;
+        max-width: 420px;
+        width: 100%;
+        box-shadow: var(--shadow);
+      }
+      .modal h2 { margin: 0 0 10px; font-size: 1.2rem; font-family: "Noto Serif TC", serif; }
+      .modal p { color: var(--muted); margin: 0 0 18px; font-size: 0.95rem; }
+      .modal .btn-row { justify-content: flex-end; }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translateX(-50%) translateY(16px);
+        background: var(--ink);
+        color: var(--bg);
+        padding: 11px 20px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.92rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+        z-index: 60;
+        max-width: calc(100vw - 32px);
+        text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+      footer { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 30px; }
+      @media (max-width: 430px) {
+        .stats-strip { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+        .stat .num { font-size: 1.25rem; }
+        .stat .lbl { font-size: 0.72rem; }
+        nav.tabs button { font-size: 0.88rem; }
+        .face { min-height: 320px; }
+        .face { padding: 18px 18px 16px; }
+      }
+    </style>
+  <link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b7285">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="雅思單字卡">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+</head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <h1><span class="en">IELTS Band 7</span> 單字片語卡片</h1>
+        <p>
+          共 <strong>3,000 張</strong>：學術單字 1,500、高頻搭配 600、口說片語 300、寫作片語 300、主題詞彙 300。
+          依<strong>艾賓浩斯遺忘曲線</strong>排程複習，進度保存在你這台裝置的瀏覽器裡。
+        </p>
+      </header>
+
+      <div class="stats-strip" aria-label="學習概況">
+        <div class="stat hot"><div class="num" id="stat-due">–</div><div class="lbl">今日待複習</div></div>
+        <div class="stat"><div class="num" id="stat-new">–</div><div class="lbl">今日新卡</div></div>
+        <div class="stat"><div class="num" id="stat-learning">–</div><div class="lbl">學習中</div></div>
+        <div class="stat good"><div class="num" id="stat-mastered">–</div><div class="lbl">已熟練</div></div>
+      </div>
+
+      <div class="banner" id="storage-banner" role="status"></div>
+
+      <nav class="tabs" role="tablist" aria-label="功能">
+        <button role="tab" id="tab-today" aria-selected="true" data-tab="today">今日複習<span class="badge" id="today-badge" hidden>0</span></button>
+        <button role="tab" id="tab-free" aria-selected="false" data-tab="free">自由練習</button>
+        <button role="tab" id="tab-library" aria-selected="false" data-tab="library">卡片庫</button>
+        <button role="tab" id="tab-progress" aria-selected="false" data-tab="progress">進度</button>
+      </nav>
+
+      <!-- 今日複習 -->
+      <section class="panel active" id="panel-today" role="tabpanel" aria-labelledby="tab-today">
+        <div id="today-main">
+          <div class="queue-meta">
+            <span id="today-meta-left"></span>
+            <span id="today-meta-right"></span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="today-progress"></div></div>
+          <div id="today-card-slot"></div>
+          <div class="rate-row" id="today-rate-row"></div>
+          <div class="nav-row">
+            <button class="nav-btn" id="today-skip">跳過，稍後再練</button>
+            <button class="nav-btn" id="today-undo" disabled>復原上一張評分</button>
+          </div>
+          <p class="session-line" id="today-session"></p>
+        </div>
+        <div id="today-empty" hidden>
+          <div class="empty-box">
+            <h2 id="today-empty-title">今天的複習完成了</h2>
+            <p id="today-empty-text"></p>
+            <div class="nav-row">
+              <button class="nav-btn" id="empty-to-free">去自由練習</button>
+              <button class="nav-btn" id="empty-more-new">再多學 10 張新卡</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 自由練習 -->
+      <section class="panel" id="panel-free" role="tabpanel" aria-labelledby="tab-free">
+        <div class="chips" id="free-chips"></div>
+        <div class="search-row">
+          <input type="search" id="free-search" placeholder="搜尋英文或中文意思…" aria-label="搜尋卡片" />
+        </div>
+        <div class="queue-meta">
+          <span id="free-meta-left"></span>
+          <span id="free-meta-right"></span>
+        </div>
+        <div id="free-card-slot"></div>
+        <div class="rate-row" id="free-rate-row"></div>
+        <div class="nav-row">
+          <button class="nav-btn" id="free-prev">← 上一張</button>
+          <button class="nav-btn" id="free-shuffle" aria-pressed="false">隨機洗牌</button>
+          <button class="nav-btn" id="free-next">下一張 →</button>
+        </div>
+        <p class="session-line">自由練習的評分也會更新艾賓浩斯排程；只想瀏覽就按上一張／下一張。</p>
+      </section>
+
+      <!-- 卡片庫 -->
+      <section class="panel" id="panel-library" role="tabpanel" aria-labelledby="tab-library">
+        <div class="chips" id="lib-chips"></div>
+        <div class="search-row">
+          <input type="search" id="lib-search" placeholder="搜尋英文或中文意思…" aria-label="搜尋卡片庫" />
+        </div>
+        <p class="lib-meta" id="lib-meta"></p>
+        <div class="lib-grid" id="lib-grid"></div>
+        <div class="pager">
+          <button id="lib-prev">← 上一頁</button>
+          <span class="info" id="lib-page-info"></span>
+          <button id="lib-next">下一頁 →</button>
+        </div>
+      </section>
+
+      <!-- 進度與設定 -->
+      <section class="panel" id="panel-progress" role="tabpanel" aria-labelledby="tab-progress">
+        <div class="card-box">
+          <h2>艾賓浩斯排程</h2>
+          <div class="curve-line">20 min → 1 h → 9 h → 1 day → 2 days → 6 days → 31 days</div>
+          <p>
+            <strong>忘記</strong>回到起點（20 分鐘後再複習）；<strong>模糊</strong>退回前一個節點；
+            <strong>記得</strong>進到下一個節點；<strong>很熟</strong>一次跳兩個節點。
+            通過 31 天還記得的卡標記為熟練，從每日隊列排除；之後若答錯，會重新加入。
+          </p>
+          <div id="dist-rows"></div>
+          <p id="accuracy-line" style="margin-top:12px"></p>
+        </div>
+
+        <div class="card-box">
+          <h2>學習設定</h2>
+          <div class="setting-row">
+            <label for="daily-new">每日新卡數
+              <span class="hint">每天加入今日隊列的新卡上限</span>
+            </label>
+            <select id="daily-new">
+              <option value="5">5 張</option>
+              <option value="10">10 張</option>
+              <option value="15">15 張</option>
+              <option value="20">20 張</option>
+              <option value="30">30 張</option>
+              <option value="50">50 張</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label>朗讀口音
+              <span class="hint">自動挑選裝置上咬字最清楚的聲音</span>
+            </label>
+            <span class="segmented" role="group" aria-label="朗讀口音">
+              <button id="accent-gb" aria-pressed="true">英式</button>
+              <button id="accent-us" aria-pressed="false">美式</button>
+            </span>
+          </div>
+          <div class="setting-row">
+            <label for="voice-select">朗讀聲音
+              <span class="hint" id="voice-hint">自動（推薦）</span>
+            </label>
+            <span style="display:flex;gap:8px;flex-wrap:wrap">
+              <select id="voice-select" aria-label="選擇朗讀聲音"></select>
+              <button class="btn" id="voice-test">試聽</button>
+            </span>
+          </div>
+        </div>
+
+        <div class="card-box">
+          <h2>進度備份</h2>
+          <p>
+            你的進度只存在<strong>這台裝置的瀏覽器</strong>裡，不會上傳、也不會雲端同步；
+            每位使用者在自己裝置上的進度彼此獨立。清除瀏覽器資料、換裝置或換瀏覽器，進度就會消失——
+            建議定期匯出備份，換裝置時再匯入還原。
+          </p>
+          <div class="btn-row">
+            <button class="btn primary" id="export-btn">匯出進度（JSON）</button>
+            <button class="btn" id="import-btn">匯入進度</button>
+            <input type="file" id="import-file" accept="application/json,.json" hidden />
+            <button class="btn danger" id="reset-btn">清除全部進度</button>
+          </div>
+          <p id="backup-status" style="margin-top:12px"></p>
+        </div>
+      </section>
+
+      <footer>IELTS Band 7 單字片語 · 3,000 張 · 艾賓浩斯間隔複習</footer>
+    </div>
+
+    <div class="modal-backdrop" id="modal-backdrop">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h2 id="modal-title"></h2>
+        <p id="modal-text"></p>
+        <div class="btn-row">
+          <button class="btn" id="modal-cancel">取消</button>
+          <button class="btn primary" id="modal-confirm">確定</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="data-1.js"></script>
+    <script src="data-2.js"></script>
+    <script src="data-3.js"></script>
+    <script src="data-4.js"></script>
+    <script src="data-5.js"></script>
+    <script src="data-6.js"></script>
+    <script src="data-7.js"></script>
+    <script>
+      "use strict";
+      var DECK = {}; (window.__deckParts || []).forEach(function (p) { Object.keys(p).forEach(function (k) { DECK[k] = (DECK[k] || []).concat(p[k]); }); });
+
+/* ===== 牌組 ===== */
+var CATS = [
+{ key: "academic", label: "學術單字", color: "var(--cat-academic)"},
+{ key: "collocation", label: "高頻搭配", color: "var(--cat-collocation)"},
+{ key: "speaking", label: "口說片語", color: "var(--cat-speaking)"},
+{ key: "writing", label: "寫作片語", color: "var(--cat-writing)"},
+{ key: "topic", label: "主題詞彙", color: "var(--cat-topic)"},
+];
+var CAT_BY_KEY = {};
+CATS.forEach(function (c) { CAT_BY_KEY[c.key] = c;});
+
+var CARDS = [];
+CATS.forEach(function (cat) {
+(DECK[cat.key] || []).forEach(function (row) {
+CARDS.push({
+i: CARDS.length,
+term: row[0] || "",
+phonetic: row[1] || "",
+pos: row[2] || "",
+meaning: row[3] || "",
+example: row[4] || "",
+exampleZh: row[5] || "",
+note: row[6] || "",
+tag: row[7] || "",
+cat: cat.key,
+});
+});
+});
+var CARD_BY_TERM = {};
+CARDS.forEach(function (c) { CARD_BY_TERM[c.term] = c;});
+
+/* 新卡加入順序：依分類比例交錯（5:2:1:1:1），避免一開始全是學術單字 */
+var NEW_ORDER = (function () {
+var pools = CATS.map(function (cat) {
+return CARDS.filter(function (c) { return c.cat === cat.key;}).map(function (c) { return c.i;});
+});
+var weights = [5, 2, 1, 1, 1];
+var pos = [0, 0, 0, 0, 0];
+var order = [];
+var remaining = CARDS.length;
+while (remaining > 0) {
+for (var k = 0; k < pools.length; k++) {
+for (var w = 0; w < weights[k] && pos[k] < pools[k].length; w++) {
+order.push(pools[k][pos[k]++]);
+remaining--;
+}
+}
+}
+return order;
+})();
+
+/* ===== 艾賓浩斯排程 ===== */
+var INTERVALS = [20 * 60e3, 60 * 60e3, 9 * 60 * 60e3, 24 * 60 * 60e3, 2 * 24 * 60 * 60e3, 6 * 24 * 60 * 60e3, 31 * 24 * 60 * 60e3];
+var INTERVAL_LABELS = ["20 分鐘", "1 小時", "9 小時", "1 天", "2 天", "6 天", "31 天"];
+var RATINGS = [
+{ key: "forgot", label: "忘記", cls: "forgot"},
+{ key: "fuzzy", label: "模糊", cls: "fuzzy"},
+{ key: "known", label: "記得", cls: "known"},
+{ key: "master", label: "很熟", cls: "master"},
+];
+
+/* ===== 本機保存（localStorage） ===== */
+var STORAGE_KEY = "ielts-band7-cards-v1";
+var storageOK = (function () {
+try {
+var k = "__ielts_test__";
+window.localStorage.setItem(k, "1");
+window.localStorage.removeItem(k);
+return true;
+} catch (e) { return false;}
+})();
+
+function defaultSettings() {
+return { dailyNew: 10, accent: "gb", voiceURI: "", newDay: "", newCount: 0, bonusDay: "", bonusCount: 0};
+}
+var progress = {}; /* term -> {st, due, m, seen, ok, bad, last} */
+var settings = defaultSettings();
+
+function loadState() {
+if (!storageOK) return;
+try {
+var raw = window.localStorage.getItem(STORAGE_KEY);
+if (!raw) return;
+var data = JSON.parse(raw);
+if (data && typeof data === "object") {
+if (data.progress && typeof data.progress === "object") progress = data.progress;
+if (data.settings && typeof data.settings === "object") {
+settings = Object.assign(defaultSettings(), data.settings);
+}
+}
+} catch (e) { /* 損壞的資料就從零開始，不讓頁面掛掉 */}
+}
+var saveTimer = null;
+function saveState() {
+if (!storageOK) return;
+clearTimeout(saveTimer);
+saveTimer = setTimeout(function () {
+try {
+window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, progress: progress, settings: settings}));
+} catch (e) { showStorageBanner("瀏覽器儲存空間不足或被封鎖，進度可能無法保存。建議先匯出備份。");}
+}, 120);
+}
+function saveStateNow() {
+if (!storageOK) return;
+clearTimeout(saveTimer);
+try {
+window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, progress: progress, settings: settings}));
+} catch (e) { /* ignore */}
+}
+window.addEventListener("beforeunload", saveStateNow);
+document.addEventListener("visibilitychange", function () { if (document.hidden) saveStateNow();});
+
+function showStorageBanner(msg) {
+var b = document.getElementById("storage-banner");
+b.textContent = msg;
+b.classList.add("show");
+}
+
+/* ===== 日期與狀態工具 ===== */
+function todayStr(d) {
+d = d || new Date();
+return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function newAllowanceToday() {
+var t = todayStr();
+var used = settings.newDay === t? settings.newCount: 0;
+var bonus = settings.bonusDay === t? settings.bonusCount: 0;
+return Math.max(0, settings.dailyNew + bonus - used);
+}
+function entryOf(card) { return progress[card.term] || null;}
+function isDue(card, now) {
+var e = entryOf(card);
+return!!e &&!e.m && e.due <= now;
+}
+function counts(now) {
+var due = 0, learning = 0, mastered = 0, learned = 0;
+CARDS.forEach(function (c) {
+var e = entryOf(c);
+if (!e) return;
+learned++;
+if (e.m) mastered++;
+else {
+learning++;
+if (e.due <= now) due++;
+}
+});
+return { due: due, learning: learning, mastered: mastered, learned: learned, fresh: CARDS.length - learned};
+}
+function nextDueTime(now) {
+var best = null;
+CARDS.forEach(function (c) {
+var e = entryOf(c);
+if (e &&!e.m && e.due > now && (best === null || e.due < best)) best = e.due;
+});
+return best;
+}
+function fmtDue(ts, now) {
+if (ts <= now) return "已到期";
+var d = new Date(ts), n = new Date(now);
+var hm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+var dayMs = 24 * 60 * 60e3;
+var startToday = new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime();
+if (ts < startToday + dayMs) return "今天 " + hm;
+if (ts < startToday + 2 * dayMs) return "明天 " + hm;
+return (d.getMonth() + 1) + "/" + d.getDate() + " " + hm;
+}
+
+/* 評分預覽：不改狀態，算出下一個階段與標籤 */
+function previewRating(card, rating, now) {
+var e = entryOf(card);
+var stage = e? e.st: -1;
+var mastered = false;
+var next;
+if (rating === "forgot") next = 0;
+else if (rating === "fuzzy") next = Math.max(0, stage - 1);
+else if (rating === "known") next = stage + 1;
+else next = stage + 2; /* 很熟：跳兩個節點 */
+if (next > 6) { mastered = true; next = 6;}
+if (e && e.m && rating!== "forgot" && rating!== "fuzzy") mastered = true;
+return {
+stage: next,
+mastered: mastered,
+due: mastered? 0: now + INTERVALS[next],
+label: mastered? "熟練排除": INTERVAL_LABELS[next] + "後",
+};
+}
+function applyRating(card, rating) {
+var now = Date.now();
+var prev = entryOf(card)? JSON.parse(JSON.stringify(entryOf(card))): null;
+var prevNewDay = settings.newDay, prevNewCount = settings.newCount;
+var p = previewRating(card, rating, now);
+var e = entryOf(card) || { st: -1, due: 0, m: false, seen: 0, ok: 0, bad: 0, last: 0};
+var wasNew =!prev;
+e.st = p.stage;
+e.m = p.mastered;
+e.due = p.due;
+e.seen = (e.seen || 0) + 1;
+if (rating === "forgot") e.bad = (e.bad || 0) + 1;
+else if (rating === "known" || rating === "master") e.ok = (e.ok || 0) + 1;
+e.last = now;
+progress[card.term] = e;
+if (wasNew) {
+var t = todayStr();
+if (settings.newDay!== t) { settings.newDay = t; settings.newCount = 0;}
+settings.newCount++;
+}
+session.rated++;
+if (rating === "forgot") session.forgot++;
+else if (rating === "known" || rating === "master") session.known++;
+saveState();
+return { term: card.term, prev: prev, prevNewDay: prevNewDay, prevNewCount: prevNewCount, rating: rating};
+}
+function undoRating(snap) {
+if (!snap) return;
+if (snap.prev) progress[snap.term] = snap.prev;
+else delete progress[snap.term];
+settings.newDay = snap.prevNewDay;
+settings.newCount = snap.prevNewCount;
+session.rated = Math.max(0, session.rated - 1);
+if (snap.rating === "forgot") session.forgot = Math.max(0, session.forgot - 1);
+else if (snap.rating === "known" || snap.rating === "master") session.known = Math.max(0, session.known - 1);
+saveState();
+}
+var session = { rated: 0, known: 0, forgot: 0};
+
+/* ===== 朗讀（挑高品質英文聲音） ===== */
+var RATES = { term: 0.82, example: 0.9};
+var SLOW_RATE = 0.65;
+var GOOD_NAMES = {
+"en-gb": ["daniel", "serena", "kate", "stephanie", "oliver", "martha", "arthur", "google uk english female", "google uk english male"],
+"en-us": ["samantha", "alex", "ava", "allison", "susan", "tom", "zoe", "nathan", "evan", "joelle", "nicky", "aaron", "google us english"],
+};
+var NOVELTY_NAMES = ["eloquence", "bad news", "good news", "bahh", "bells", "boing", "bubbles", "cellos", "deranged", "hysterical", "organ", "trinoids", "whisper", "zarvox", "albert", "junior", "kathy", "princess", "ralph", "grandma", "grandpa", "rocko", "sandy", "shelley", "eddy", "flo", "reed"];
+function normLang(lang) { return String(lang || "").replace(/_/g, "-").toLowerCase();}
+function voiceScore(voice, accent) {
+var lang = normLang(voice.lang);
+if (lang.indexOf("en")!== 0) return -Infinity;
+var name = String(voice.name || "").toLowerCase();
+var score = 0;
+if (lang === "en-" + accent) score += 160;
+else if (lang === "en-gb" || lang === "en-us") score += 55;
+else score += 40;
+if (name.indexOf("premium") >= 0) score += 50;
+if (name.indexOf("enhanced") >= 0) score += 45;
+if (name.indexOf("siri") >= 0) score += 40;
+if (name.indexOf("natural") >= 0 || name.indexOf("neural") >= 0) score += 35;
+if (name.indexOf("compact") >= 0) score -= 130;
+if (NOVELTY_NAMES.some(function (n) { return name.indexOf(n) >= 0;})) score -= 70;
+var good = GOOD_NAMES[lang] || [];
+if (good.some(function (n) { return name.indexOf(n) >= 0;})) score += 30;
+if (voice.localService) score += 4;
+if (voice.default) score += 2;
+return score;
+}
+function englishVoices(accent) {
+if (!("speechSynthesis" in window)) return [];
+var seen = {};
+return window.speechSynthesis.getVoices()
+.filter(function (v) {
+if (normLang(v.lang).indexOf("en")!== 0 || seen[v.voiceURI]) return false;
+seen[v.voiceURI] = true;
+return true;
+})
+.sort(function (a, b) { return voiceScore(b, accent) - voiceScore(a, accent) || a.name.localeCompare(b.name);});
+}
+function pickVoice() {
+var voices = englishVoices(settings.accent);
+if (settings.voiceURI) {
+var chosen = voices.filter(function (v) { return v.voiceURI === settings.voiceURI;})[0];
+if (chosen) return chosen;
+}
+return voices[0] || null;
+}
+function cleanForSpeech(text) {
+var s = String(text || "")
+.replace(/[‘’]/g, "'")
+.replace(/[“”"]/g, "")
+.replace(/\([^)]*\)/g, " ")
+.replace(/\[[^\]]*\]/g, " ")
+.replace(/\{[^}]*\}/g, " ")
+.replace(/（[^）]*）/g, " ")
+.replace(/]*】/g, " ")
+.replace(/\/[^/]*[əɪʊæɑɔɛʌɜθðʃʒŋˈˌː][^/]*\//g, " ")
+.replace(/…|\.\.\./g, ", ")
+.replace(/\s+\/\s+/g, ", ")
+.replace(/\//g, " ")
+.replace(/&/g, " and ")
+.replace(/%/g, " percent ")
+.replace(/[—–]/g, ", ")
+.replace(/_/g, " ")
+.replace(/[^A-Za-z0-9\s.,!?;:'+-]/g, " ")
+.replace(/\s+/g, " ")
+.replace(/\s+([.,!?;:])/g, "$1")
+.replace(/,{2,}/g, ",")
+.replace(/^[\s,;:.!?-]+/, "")
+.replace(/[\s,;:]+$/, "")
+.trim();
+if (s &&!/[.!?]$/.test(s)) s += ".";
+return s;
+}
+function speak(text, kind, slow) {
+if (!("speechSynthesis" in window)) { toast("這台裝置不支援朗讀"); return;}
+var cleaned = cleanForSpeech(text);
+if (!cleaned) return;
+var synth = window.speechSynthesis;
+synth.cancel();
+if (synth.paused) synth.resume();
+var utter = new SpeechSynthesisUtterance(cleaned);
+var voice = pickVoice();
+if (voice) { utter.voice = voice; utter.lang = voice.lang;}
+else utter.lang = settings.accent === "gb"? "en-GB": "en-US";
+utter.rate = slow? SLOW_RATE: RATES[kind];
+utter.pitch = 1.0;
+utter.volume = 1.0;
+synth.speak(utter);
+}
+function voiceQualityLabel(voice) {
+var name = String(voice.name || "").toLowerCase();
+if (name.indexOf("premium") >= 0) return "Premium 高品質";
+if (name.indexOf("enhanced") >= 0) return "Enhanced 高品質";
+if (name.indexOf("siri") >= 0) return "Siri 高品質";
+if (name.indexOf("compact") >= 0) return "Compact 低品質";
+return "";
+}
+function populateVoices() {
+var sel = document.getElementById("voice-select");
+var hint = document.getElementById("voice-hint");
+var voices = englishVoices(settings.accent);
+sel.innerHTML = "";
+var auto = document.createElement("option");
+auto.value = "";
+var best = voices[0];
+auto.textContent = best? "自動：" + best.name + (voiceQualityLabel(best)? "（" + voiceQualityLabel(best) + "）": ""): "自動（裝置預設）";
+sel.appendChild(auto);
+voices.forEach(function (v) {
+var o = document.createElement("option");
+o.value = v.voiceURI;
+o.textContent = v.name + " · " + v.lang + (voiceQualityLabel(v)? " · " + voiceQualityLabel(v): "");
+sel.appendChild(o);
+});
+sel.value = settings.voiceURI && voices.some(function (v) { return v.voiceURI === settings.voiceURI;})? settings.voiceURI: "";
+if (!best) hint.textContent = "裝置上找不到英文聲音，將用系統預設朗讀";
+else if (voiceQualityLabel(best) === "Compact 低品質") hint.textContent = "目前只有低品質聲音，建議到系統設定下載 Enhanced 英文聲音";
+else hint.textContent = "自動挑選咬字最清楚的" + (settings.accent === "gb"? "英式": "美式") + "聲音";
+}
+
+      /* ===== UI 工具 ===== */
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+        });
+      }
+      var toastTimer = null;
+      function toast(msg) {
+        var t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+      }
+      var modalCallback = null;
+      function openModal(title, text, confirmLabel, cb) {
+        document.getElementById("modal-title").textContent = title;
+        document.getElementById("modal-text").textContent = text;
+        document.getElementById("modal-confirm").textContent = confirmLabel || "確定";
+        modalCallback = cb;
+        document.getElementById("modal-backdrop").classList.add("show");
+      }
+      function closeModal() {
+        document.getElementById("modal-backdrop").classList.remove("show");
+        modalCallback = null;
+      }
+      document.getElementById("modal-cancel").addEventListener("click", closeModal);
+      document.getElementById("modal-backdrop").addEventListener("click", function (e) {
+        if (e.target === this) closeModal();
+      });
+      document.getElementById("modal-confirm").addEventListener("click", function () {
+        var cb = modalCallback;
+        closeModal();
+        if (cb) cb();
+      });
+
+      var SPEAKER_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>';
+
+      function stageTagText(card, now) {
+        var e = entryOf(card);
+        if (!e) return "新卡";
+        if (e.m) return "已熟練 · 已排除每日隊列";
+        return "階段 " + (e.st + 1) + "/7（" + INTERVAL_LABELS[e.st] + "）· 下次複習 " + fmtDue(e.due, now);
+      }
+
+      /* 渲染一張翻卡到 slot；回傳 flip 函式 */
+      function renderCard(slot, card) {
+        var now = Date.now();
+        var cat = CAT_BY_KEY[card.cat];
+        var termCls = card.term.length > 34 ? "term xlong" : card.term.length > 20 ? "term long" : "term";
+        var phoneticHtml = "";
+        if (card.phonetic || card.pos) {
+          phoneticHtml = '<div class="phonetic">' + esc(card.phonetic) +
+            (card.pos ? '<span class="pos">' + esc(card.pos) + "</span>" : "") + "</div>";
+        }
+        var backMain = '<div class="meaning">' + esc(card.meaning) + "</div>";
+        if (card.example) {
+          backMain += '<p class="example">' + esc(card.example) + "</p>";
+          if (card.exampleZh) backMain += '<p class="example-zh">' + esc(card.exampleZh) + "</p>";
+        }
+        var speakBack = card.example
+          ? '<button type="button" class="speak-btn" data-speak="example">' + SPEAKER_SVG + '例句朗讀</button>' +
+            '<button type="button" class="speak-btn" data-speak="example-slow">慢速</button>'
+          : '<button type="button" class="speak-btn" data-speak="term">' + SPEAKER_SVG + '朗讀</button>' +
+            '<button type="button" class="speak-btn" data-speak="term-slow">慢速</button>';
+        slot.innerHTML =
+          '<div class="card-scene"><div class="flashcard" tabindex="0" role="button" aria-label="卡片，點一下翻面" style="--card-cat:' + cat.color + '">' +
+            '<div class="face front">' +
+              '<div class="top-row"><span class="cat-tag"><span class="dot"></span>' + esc(cat.label) +
+                (card.tag ? " · " + esc(card.tag) : "") + '</span>' +
+                '<span class="stage-tag">' + esc(stageTagText(card, now)) + "</span></div>" +
+              '<div class="' + termCls + '" lang="en">' + esc(card.term) + "</div>" +
+              phoneticHtml +
+              '<div class="spacer"></div>' +
+              '<div class="speak-row">' +
+                '<button type="button" class="speak-btn" data-speak="term">' + SPEAKER_SVG + '朗讀</button>' +
+                '<button type="button" class="speak-btn" data-speak="term-slow">慢速重播</button>' +
+              "</div>" +
+              '<div class="flip-hint">點卡片看中文意思</div>' +
+            "</div>" +
+            '<div class="face back">' +
+              '<div class="top-row"><span class="cat-tag"><span class="dot"></span>' + esc(cat.label) +
+                (card.tag ? " · " + esc(card.tag) : "") + '</span>' +
+                '<span class="stage-tag" lang="en">' + esc(card.term) + "</span></div>" +
+              backMain +
+              '<div class="speak-row">' + speakBack + "</div>" +
+              (card.note ? '<div class="note">' + esc(card.note) + "</div>" : '<div class="spacer"></div>') +
+            "</div>" +
+          "</div></div>";
+        var el = slot.querySelector(".flashcard");
+        function flip() {
+          el.classList.toggle("flipped");
+          el.classList.remove("animate");
+          void el.offsetWidth;
+          el.classList.add("animate");
+        }
+        el.addEventListener("click", function (e) {
+          if (e.target.closest("[data-speak]")) return;
+          flip();
+        });
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flip(); }
+        });
+        slot.querySelectorAll("[data-speak]").forEach(function (btn) {
+          btn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            var kind = btn.getAttribute("data-speak");
+            if (kind === "term") speak(card.term, "term", false);
+            else if (kind === "term-slow") speak(card.term, "term", true);
+            else if (kind === "example") speak(card.example, "example", false);
+            else if (kind === "example-slow") speak(card.example, "example", true);
+          });
+        });
+        return flip;
+      }
+
+      function renderRateRow(rowEl, card, onRate) {
+        var now = Date.now();
+        rowEl.innerHTML = "";
+        RATINGS.forEach(function (r) {
+          var p = previewRating(card, r.key, now);
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "rate-btn " + r.cls;
+          b.innerHTML = esc(r.label) + "<small>" + esc(p.label) + "</small>";
+          b.setAttribute("aria-label", r.label + "，" + p.label + "複習");
+          b.addEventListener("click", function () { onRate(r.key); });
+          rowEl.appendChild(b);
+        });
+      }
+
+      /* ===== 統計列 ===== */
+      function renderStats() {
+        var now = Date.now();
+        var c = counts(now);
+        document.getElementById("stat-due").textContent = c.due;
+        document.getElementById("stat-new").textContent = Math.min(newAllowanceToday(), c.fresh);
+        document.getElementById("stat-learning").textContent = c.learning;
+        document.getElementById("stat-mastered").textContent = c.mastered;
+        var badge = document.getElementById("today-badge");
+        var pending = today.queue.length;
+        badge.textContent = pending;
+        badge.hidden = pending === 0;
+      }
+
+      /* ===== 今日複習 ===== */
+      var today = { queue: [], total: 0, done: 0, lastSnap: null, lastCard: null, flip: null };
+      function buildTodayQueue() {
+        var now = Date.now();
+        var due = CARDS.filter(function (c) { return isDue(c, now); })
+          .sort(function (a, b) { return entryOf(a).due - entryOf(b).due; })
+          .map(function (c) { return c.i; });
+        var allowance = newAllowanceToday();
+        var fresh = [];
+        for (var k = 0; k < NEW_ORDER.length && fresh.length < allowance; k++) {
+          var idx = NEW_ORDER[k];
+          if (!entryOf(CARDS[idx])) fresh.push(idx);
+        }
+        today.queue = due.concat(fresh);
+        today.total = today.queue.length;
+        today.done = 0;
+        today.lastSnap = null;
+        today.lastCard = null;
+      }
+      function renderToday() {
+        var main = document.getElementById("today-main");
+        var empty = document.getElementById("today-empty");
+        renderStats();
+        if (today.queue.length === 0) {
+          main.hidden = true;
+          empty.hidden = false;
+          var now = Date.now();
+          var c = counts(now);
+          var next = nextDueTime(now);
+          var title = document.getElementById("today-empty-title");
+          var text = document.getElementById("today-empty-text");
+          if (c.learned === 0) {
+            title.textContent = "開始今天的學習";
+            text.textContent = "今天先學 " + settings.dailyNew + " 張新卡。翻卡看意思後，用「忘記／模糊／記得／很熟」評分，App 會依艾賓浩斯曲線安排下次複習。";
+          } else if (c.fresh === 0 && c.learning === 0) {
+            title.textContent = "3,000 張全部熟練了";
+            text.textContent = "太厲害了，整副牌都通過 31 天考驗。可以去自由練習保持手感，答錯的卡會自動重新加入複習。";
+          } else {
+            title.textContent = "今天的複習完成了";
+            text.textContent = (next ? "下一張卡將在 " + fmtDue(next, now) + " 到期。" : "") +
+              " 已熟練 " + c.mastered + " 張、學習中 " + c.learning + " 張、還沒學過 " + c.fresh + " 張。" +
+              (newAllowanceToday() === 0 && c.fresh > 0 ? "想多學一點，可以再加 10 張新卡。" : "");
+          }
+          document.getElementById("empty-more-new").hidden = !(c.fresh > 0);
+          return;
+        }
+        main.hidden = false;
+        empty.hidden = true;
+        var card = CARDS[today.queue[0]];
+        var e = entryOf(card);
+        document.getElementById("today-meta-left").innerHTML =
+          "剩 <strong>" + today.queue.length + "</strong> 張" +
+          (e ? "（複習）" : "（新卡）");
+        document.getElementById("today-meta-right").textContent =
+          today.total > 0 ? "本輪已完成 " + today.done + " / " + today.total : "";
+        document.getElementById("today-progress").style.width =
+          (today.total > 0 ? Math.round((today.done / today.total) * 100) : 0) + "%";
+        today.flip = renderCard(document.getElementById("today-card-slot"), card);
+        renderRateRow(document.getElementById("today-rate-row"), card, function (rating) {
+          today.lastSnap = applyRating(card, rating);
+          today.lastCard = card.i;
+          today.queue.shift();
+          today.done++;
+          document.getElementById("today-undo").disabled = false;
+          renderToday();
+          renderProgress();
+        });
+        document.getElementById("today-skip").disabled = today.queue.length < 2;
+        document.getElementById("today-session").innerHTML =
+          "本次練習已評分 <strong>" + session.rated + "</strong> 張 · 記得 <strong>" + session.known +
+          "</strong> · 忘記 <strong>" + session.forgot + "</strong>" +
+          (storageOK ? "" : "（此瀏覽器無法保存，關閉後重置）");
+      }
+      document.getElementById("today-skip").addEventListener("click", function () {
+        if (today.queue.length < 2) return;
+        today.queue.push(today.queue.shift());
+        renderToday();
+      });
+      document.getElementById("today-undo").addEventListener("click", function () {
+        if (!today.lastSnap) return;
+        undoRating(today.lastSnap);
+        today.queue.unshift(today.lastCard);
+        today.done = Math.max(0, today.done - 1);
+        today.lastSnap = null;
+        this.disabled = true;
+        renderToday();
+        renderProgress();
+        toast("已復原上一張評分");
+      });
+      document.getElementById("empty-to-free").addEventListener("click", function () { switchTab("free"); });
+      document.getElementById("empty-more-new").addEventListener("click", function () {
+        var t = todayStr();
+        if (settings.bonusDay !== t) { settings.bonusDay = t; settings.bonusCount = 0; }
+        settings.bonusCount += 10;
+        saveState();
+        buildTodayQueue();
+        renderToday();
+        toast("已加入 10 張新卡");
+      });
+
+      /* ===== 自由練習 ===== */
+      var free = { cat: "all", query: "", order: [], pos: 0, shuffled: false, flip: null };
+      function filteredCards(cat, query) {
+        var q = query.trim().toLowerCase();
+        return CARDS.filter(function (c) {
+          if (cat !== "all" && c.cat !== cat) return false;
+          if (!q) return true;
+          return c.term.toLowerCase().indexOf(q) >= 0 ||
+            c.meaning.indexOf(q) >= 0 ||
+            (c.example && c.example.toLowerCase().indexOf(q) >= 0);
+        });
+      }
+      function rebuildFree(keepTerm) {
+        var list = filteredCards(free.cat, free.query);
+        free.order = list.map(function (c) { return c.i; });
+        if (free.shuffled) shuffleInPlace(free.order);
+        free.pos = 0;
+        if (keepTerm) {
+          var at = free.order.indexOf(CARD_BY_TERM[keepTerm] ? CARD_BY_TERM[keepTerm].i : -1);
+          if (at >= 0) free.pos = at;
+        }
+        renderFree();
+      }
+      function shuffleInPlace(arr) {
+        for (var i = arr.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+        }
+      }
+      function renderFree() {
+        var slot = document.getElementById("free-card-slot");
+        var row = document.getElementById("free-rate-row");
+        if (free.order.length === 0) {
+          slot.innerHTML = '<div class="empty-box"><h2>找不到符合的卡片</h2><p>換個關鍵字，或清除搜尋看看。</p></div>';
+          row.innerHTML = "";
+          document.getElementById("free-meta-left").textContent = "0 張";
+          document.getElementById("free-meta-right").textContent = "";
+          return;
+        }
+        if (free.pos >= free.order.length) free.pos = 0;
+        if (free.pos < 0) free.pos = free.order.length - 1;
+        var card = CARDS[free.order[free.pos]];
+        document.getElementById("free-meta-left").innerHTML =
+          "第 <strong>" + (free.pos + 1) + "</strong> / " + free.order.length + " 張" +
+          (free.shuffled ? "（隨機順序）" : "");
+        document.getElementById("free-meta-right").textContent = stageTagText(card, Date.now());
+        free.flip = renderCard(slot, card);
+        renderRateRow(row, card, function (rating) {
+          applyRating(card, rating);
+          free.pos = (free.pos + 1) % free.order.length;
+          renderFree();
+          renderStats();
+          renderProgress();
+          if (today.queue.length === 0) { buildTodayQueue(); }
+        });
+      }
+      document.getElementById("free-prev").addEventListener("click", function () {
+        if (!free.order.length) return;
+        free.pos = (free.pos - 1 + free.order.length) % free.order.length;
+        renderFree();
+      });
+      document.getElementById("free-next").addEventListener("click", function () {
+        if (!free.order.length) return;
+        free.pos = (free.pos + 1) % free.order.length;
+        renderFree();
+      });
+      document.getElementById("free-shuffle").addEventListener("click", function () {
+        free.shuffled = !free.shuffled;
+        this.setAttribute("aria-pressed", String(free.shuffled));
+        var current = free.order.length ? CARDS[free.order[free.pos]].term : null;
+        rebuildFree(free.shuffled ? null : current);
+        toast(free.shuffled ? "已隨機洗牌" : "回到原本順序");
+      });
+      var freeSearchTimer = null;
+      document.getElementById("free-search").addEventListener("input", function () {
+        var v = this.value;
+        clearTimeout(freeSearchTimer);
+        freeSearchTimer = setTimeout(function () { free.query = v; rebuildFree(null); }, 160);
+      });
+
+      /* ===== 分類 chips（自由練習與卡片庫共用樣式） ===== */
+      function renderChips(elId, current, onPick) {
+        var el = document.getElementById(elId);
+        el.innerHTML = "";
+        var all = document.createElement("button");
+        all.type = "button";
+        all.className = "chip";
+        all.setAttribute("aria-pressed", String(current === "all"));
+        all.innerHTML = "全部 <span class=\"cnt\">3,000</span>";
+        all.addEventListener("click", function () { onPick("all"); });
+        el.appendChild(all);
+        CATS.forEach(function (cat) {
+          var n = DECK[cat.key].length;
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip";
+          b.setAttribute("aria-pressed", String(current === cat.key));
+          b.innerHTML = '<span class="dot" style="background:' + cat.color + '"></span>' +
+            esc(cat.label) + ' <span class="cnt">' + n.toLocaleString() + "</span>";
+          b.addEventListener("click", function () { onPick(cat.key); });
+          el.appendChild(b);
+        });
+      }
+      function renderFreeChips() {
+        renderChips("free-chips", free.cat, function (cat) {
+          free.cat = cat;
+          renderFreeChips();
+          rebuildFree(null);
+        });
+      }
+
+      /* ===== 卡片庫 ===== */
+      var lib = { cat: "all", query: "", page: 0, perPage: 60 };
+      function statusBadge(card, now) {
+        var e = entryOf(card);
+        if (!e) return '<span class="status">未學</span>';
+        if (e.m) return '<span class="status mastered">已熟練</span>';
+        if (e.due <= now) return '<span class="status due">待複習</span>';
+        return '<span class="status learning">學習中 · ' + INTERVAL_LABELS[e.st] + "</span>";
+      }
+      function renderLibrary() {
+        var list = filteredCards(lib.cat, lib.query);
+        var pages = Math.max(1, Math.ceil(list.length / lib.perPage));
+        if (lib.page >= pages) lib.page = pages - 1;
+        if (lib.page < 0) lib.page = 0;
+        var start = lib.page * lib.perPage;
+        var slice = list.slice(start, start + lib.perPage);
+        var now = Date.now();
+        document.getElementById("lib-meta").textContent =
+          list.length === 0 ? "找不到符合的卡片，換個關鍵字試試。" :
+          "共 " + list.length.toLocaleString() + " 張，顯示第 " + (start + 1) + "–" + (start + slice.length) + " 張（點卡片開始練習）";
+        var grid = document.getElementById("lib-grid");
+        grid.innerHTML = "";
+        slice.forEach(function (card) {
+          var cat = CAT_BY_KEY[card.cat];
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "lib-item";
+          b.innerHTML =
+            '<span class="t" lang="en">' + esc(card.term) + "</span>" +
+            '<span class="m">' + esc(card.meaning) + "</span>" +
+            '<span class="meta"><span class="cat" style="color:' + cat.color + '">' +
+              '<span class="dot" style="background:' + cat.color + '"></span>' + esc(cat.label) +
+              (card.tag ? " · " + esc(card.tag) : "") + "</span>" +
+              statusBadge(card, now) + "</span>";
+          b.addEventListener("click", function () {
+            free.cat = card.cat;
+            free.query = "";
+            document.getElementById("free-search").value = "";
+            free.shuffled = false;
+            document.getElementById("free-shuffle").setAttribute("aria-pressed", "false");
+            renderFreeChips();
+            rebuildFree(card.term);
+            switchTab("free");
+          });
+          grid.appendChild(b);
+        });
+        document.getElementById("lib-page-info").textContent = "第 " + (lib.page + 1) + " / " + pages + " 頁";
+        document.getElementById("lib-prev").disabled = lib.page === 0;
+        document.getElementById("lib-next").disabled = lib.page >= pages - 1;
+      }
+      function renderLibChips() {
+        renderChips("lib-chips", lib.cat, function (cat) {
+          lib.cat = cat;
+          lib.page = 0;
+          renderLibChips();
+          renderLibrary();
+        });
+      }
+      document.getElementById("lib-prev").addEventListener("click", function () { lib.page--; renderLibrary(); window.scrollTo({ top: 0 }); });
+      document.getElementById("lib-next").addEventListener("click", function () { lib.page++; renderLibrary(); window.scrollTo({ top: 0 }); });
+      var libSearchTimer = null;
+      document.getElementById("lib-search").addEventListener("input", function () {
+        var v = this.value;
+        clearTimeout(libSearchTimer);
+        libSearchTimer = setTimeout(function () { lib.query = v; lib.page = 0; renderLibrary(); }, 160);
+      });
+
+      /* ===== 進度面板 ===== */
+      function renderProgress() {
+        var now = Date.now();
+        var c = counts(now);
+        var stageCounts = [0, 0, 0, 0, 0, 0, 0];
+        var ok = 0, bad = 0;
+        CARDS.forEach(function (card) {
+          var e = entryOf(card);
+          if (!e) return;
+          if (!e.m && e.st >= 0 && e.st <= 6) stageCounts[e.st]++;
+          ok += e.ok || 0;
+          bad += e.bad || 0;
+        });
+        var rows = [{ label: "還沒學過", n: c.fresh, color: "var(--muted)" }];
+        INTERVAL_LABELS.forEach(function (label, i) {
+          rows.push({ label: "階段 " + (i + 1) + " · " + label, n: stageCounts[i], color: "var(--accent)" });
+        });
+        rows.push({ label: "已熟練", n: c.mastered, color: "var(--green)" });
+        var max = Math.max.apply(null, rows.map(function (r) { return r.n; }).concat([1]));
+        document.getElementById("dist-rows").innerHTML = rows.map(function (r) {
+          return '<div class="dist-row"><span>' + esc(r.label) + '</span>' +
+            '<span class="bar-track"><span class="bar" style="display:block;width:' +
+            Math.round((r.n / max) * 100) + "%;background:" + r.color + '"></span></span>' +
+            '<span class="n">' + r.n.toLocaleString() + "</span></div>";
+        }).join("");
+        var next = nextDueTime(now);
+        var acc = ok + bad > 0 ? Math.round((ok / (ok + bad)) * 100) : null;
+        document.getElementById("accuracy-line").innerHTML =
+          "已學 <strong>" + c.learned.toLocaleString() + " / 3,000</strong> 張" +
+          (acc !== null ? " · 累計答對率 <strong>" + acc + "%</strong>（記得 " + ok + " 次、忘記 " + bad + " 次）" : "") +
+          (next ? " · 下一張到期：" + esc(fmtDue(next, now)) : "");
+      }
+
+      /* ===== 設定與備份 ===== */
+      function syncSettingsUI() {
+        document.getElementById("daily-new").value = String(settings.dailyNew);
+        document.getElementById("accent-gb").setAttribute("aria-pressed", String(settings.accent === "gb"));
+        document.getElementById("accent-us").setAttribute("aria-pressed", String(settings.accent === "us"));
+        populateVoices();
+      }
+      document.getElementById("daily-new").addEventListener("change", function () {
+        settings.dailyNew = parseInt(this.value, 10) || 10;
+        saveState();
+        if (today.queue.length === 0) buildTodayQueue();
+        renderToday();
+        toast("每日新卡數改為 " + settings.dailyNew + " 張");
+      });
+      function setAccent(accent) {
+        settings.accent = accent;
+        settings.voiceURI = "";
+        saveState();
+        syncSettingsUI();
+        speak(accent === "gb" ? "British English." : "American English.", "term", false);
+      }
+      document.getElementById("accent-gb").addEventListener("click", function () { setAccent("gb"); });
+      document.getElementById("accent-us").addEventListener("click", function () { setAccent("us"); });
+      document.getElementById("voice-select").addEventListener("change", function () {
+        settings.voiceURI = this.value;
+        saveState();
+      });
+      document.getElementById("voice-test").addEventListener("click", function () {
+        speak("Learning a language involves a lot of practice.", "example", false);
+      });
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.onvoiceschanged = function () { populateVoices(); };
+      }
+
+      document.getElementById("export-btn").addEventListener("click", function () {
+        var payload = {
+          app: "ielts-band7-cards",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          progress: progress,
+          settings: settings,
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "ielts-cards-progress-" + todayStr().replace(/-/g, "") + ".json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+        var n = Object.keys(progress).length;
+        document.getElementById("backup-status").textContent =
+          "已匯出 " + n.toLocaleString() + " 張卡的進度。換裝置時，在新裝置打開同一連結，用「匯入進度」選這個檔案即可還原。";
+        toast("進度已匯出");
+      });
+      document.getElementById("import-btn").addEventListener("click", function () {
+        document.getElementById("import-file").click();
+      });
+      document.getElementById("import-file").addEventListener("change", function () {
+        var file = this.files && this.files[0];
+        this.value = "";
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          var data;
+          try { data = JSON.parse(String(reader.result)); }
+          catch (e) { toast("檔案格式不正確，匯入失敗"); return; }
+          if (!data || typeof data !== "object" || !data.progress || typeof data.progress !== "object") {
+            toast("這不是有效的進度備份檔");
+            return;
+          }
+          var incoming = {};
+          var valid = 0;
+          Object.keys(data.progress).forEach(function (term) {
+            if (!CARD_BY_TERM[term]) return;
+            var e = data.progress[term];
+            if (!e || typeof e !== "object") return;
+            incoming[term] = {
+              st: Math.max(0, Math.min(6, parseInt(e.st, 10) || 0)),
+              due: Number(e.due) || 0,
+              m: !!e.m,
+              seen: Number(e.seen) || 0,
+              ok: Number(e.ok) || 0,
+              bad: Number(e.bad) || 0,
+              last: Number(e.last) || 0,
+            };
+            valid++;
+          });
+          openModal(
+            "匯入進度？",
+            "備份檔裡有 " + valid.toLocaleString() + " 張卡的進度，將取代這台裝置目前的 " +
+              Object.keys(progress).length.toLocaleString() + " 張進度。確定要匯入嗎？",
+            "匯入並取代",
+            function () {
+              progress = incoming;
+              if (data.settings && typeof data.settings === "object") {
+                settings = Object.assign(defaultSettings(), data.settings);
+              }
+              saveStateNow();
+              syncSettingsUI();
+              buildTodayQueue();
+              renderToday();
+              renderFree();
+              renderLibrary();
+              renderProgress();
+              document.getElementById("backup-status").textContent =
+                "已匯入 " + valid.toLocaleString() + " 張卡的進度，下次複習時間一併還原。";
+              toast("進度匯入完成");
+            }
+          );
+        };
+        reader.readAsText(file);
+      });
+      document.getElementById("reset-btn").addEventListener("click", function () {
+        openModal(
+          "清除全部進度？",
+          "這台裝置上 " + Object.keys(progress).length.toLocaleString() +
+            " 張卡的學習進度與排程將被刪除，無法復原。建議先匯出備份。",
+          "確定清除",
+          function () {
+            progress = {};
+            settings.newDay = "";
+            settings.newCount = 0;
+            settings.bonusDay = "";
+            settings.bonusCount = 0;
+            session = { rated: 0, known: 0, forgot: 0 };
+            saveStateNow();
+            buildTodayQueue();
+            renderToday();
+            renderFree();
+            renderLibrary();
+            renderProgress();
+            toast("進度已清除");
+          }
+        );
+      });
+
+      /* ===== 分頁切換 ===== */
+      var activeTab = "today";
+      function switchTab(name) {
+        activeTab = name;
+        ["today", "free", "library", "progress"].forEach(function (t) {
+          document.getElementById("tab-" + t).setAttribute("aria-selected", String(t === name));
+          document.getElementById("panel-" + t).classList.toggle("active", t === name);
+        });
+        if (name === "today") {
+          if (today.queue.length === 0) buildTodayQueue();
+          renderToday();
+        } else if (name === "library") renderLibrary();
+        else if (name === "progress") renderProgress();
+        else if (name === "free") renderFree();
+      }
+      ["today", "free", "library", "progress"].forEach(function (t) {
+        document.getElementById("tab-" + t).addEventListener("click", function () { switchTab(t); });
+      });
+
+      /* 鍵盤操作（桌面） */
+      document.addEventListener("keydown", function (e) {
+        var tag = (e.target && e.target.tagName) || "";
+        if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+        if (document.getElementById("modal-backdrop").classList.contains("show")) return;
+        if (activeTab !== "today" && activeTab !== "free") return;
+        if (e.key === " ") {
+          e.preventDefault();
+          var flip = activeTab === "today" ? today.flip : free.flip;
+          if (flip) flip();
+        } else if (["1", "2", "3", "4"].indexOf(e.key) >= 0) {
+          var rowId = activeTab === "today" ? "today-rate-row" : "free-rate-row";
+          var btns = document.querySelectorAll("#" + rowId + " .rate-btn");
+          var b = btns[parseInt(e.key, 10) - 1];
+          if (b) b.click();
+        } else if (e.key === "ArrowRight" && activeTab === "free") {
+          document.getElementById("free-next").click();
+        } else if (e.key === "ArrowLeft" && activeTab === "free") {
+          document.getElementById("free-prev").click();
+        }
+      });
+
+      /* 每分鐘檢查有沒有卡到期（例如 20 分鐘後回來） */
+      setInterval(function () {
+        if (today.queue.length === 0) {
+          var before = counts(Date.now()).due;
+          if (before > 0) {
+            buildTodayQueue();
+            if (activeTab === "today") renderToday();
+            else renderStats();
+            return;
+          }
+        }
+        renderStats();
+      }, 60000);
+
+      /* ===== 初始化 ===== */
+      loadState();
+      if (!storageOK) {
+        showStorageBanner("這個瀏覽器目前無法保存進度（可能是私密瀏覽或儲存被封鎖）：本次練習的統計照常運作，但關閉頁面後進度會重置。換一般瀏覽視窗開啟即可保存。");
+      }
+      syncSettingsUI();
+      renderFreeChips();
+      renderLibChips();
+      buildTodayQueue();
+      renderToday();
+      rebuildFree(null);
+      renderLibrary();
+      renderProgress();
+
+    </script>
+  <script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
