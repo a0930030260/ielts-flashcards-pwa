@@ -1066,8 +1066,6 @@ if (!("speechSynthesis" in window)) { toast("這台裝置不支援朗讀"); retu
 var cleaned = cleanForSpeech(text);
 if (!cleaned) return;
 var synth = window.speechSynthesis;
-synth.cancel();
-if (synth.paused) synth.resume();
 var utter = new SpeechSynthesisUtterance(cleaned);
 var voice = pickVoice();
 if (voice) { utter.voice = voice; utter.lang = voice.lang;}
@@ -1075,7 +1073,13 @@ else utter.lang = settings.accent === "gb"? "en-GB": "en-US";
 utter.rate = slow? SLOW_RATE: RATES[kind];
 utter.pitch = 1.0;
 utter.volume = 1.0;
-synth.speak(utter);
+if (synth.speaking || synth.pending) {
+  synth.cancel();
+  setTimeout(function () { synth.speak(utter); }, 80);
+} else {
+  if (synth.paused) synth.resume();
+  synth.speak(utter);
+}
 }
 function voiceQualityLabel(voice) {
 var name = String(voice.name || "").toLowerCase();
@@ -1102,9 +1106,10 @@ o.textContent = v.name + " · " + v.lang + (voiceQualityLabel(v)? " · " + voice
 sel.appendChild(o);
 });
 sel.value = settings.voiceURI && voices.some(function (v) { return v.voiceURI === settings.voiceURI;})? settings.voiceURI: "";
+var current = voices.filter(function (v) { return v.voiceURI === sel.value;})[0] || best;
 if (!best) hint.textContent = "裝置上找不到英文聲音，將用系統預設朗讀";
-else if (voiceQualityLabel(best) === "Compact 低品質") hint.textContent = "目前只有低品質聲音，建議到系統設定下載 Enhanced 英文聲音";
-else hint.textContent = "自動挑選咬字最清楚的" + (settings.accent === "gb"? "英式": "美式") + "聲音";
+else if (voiceQualityLabel(best) === "Compact 低品質" && !sel.value) hint.textContent = "目前只有低品質聲音，建議到系統設定下載 Enhanced 英文聲音";
+else hint.textContent = "目前朗讀聲音：" + current.name + "（" + current.lang + "）";
 }
 
       /* ===== UI 工具 ===== */
@@ -1589,6 +1594,7 @@ else hint.textContent = "自動挑選咬字最清楚的" + (settings.accent === 
       document.getElementById("voice-select").addEventListener("change", function () {
         settings.voiceURI = this.value;
         saveState();
+        populateVoices();
       });
       document.getElementById("voice-test").addEventListener("click", function () {
         speak("Learning a language involves a lot of practice.", "example", false);
