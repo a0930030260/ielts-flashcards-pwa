@@ -648,7 +648,7 @@
         <div class="rate-row" id="free-rate-row"></div>
         <div class="nav-row">
           <button class="nav-btn" id="free-prev">← 上一張</button>
-          <button class="nav-btn" id="free-shuffle" aria-pressed="false">隨機洗牌</button>
+          <button class="nav-btn" id="free-shuffle" aria-pressed="true">重新抽卡</button>
           <button class="nav-btn" id="free-next">下一張 →</button>
         </div>
         <p class="session-line">自由練習的評分也會更新艾賓浩斯排程；只想瀏覽就按上一張／下一張。</p>
@@ -792,10 +792,17 @@ cat: cat.key,
 var CARD_BY_TERM = {};
 CARDS.forEach(function (c) { CARD_BY_TERM[c.term] = c;});
 
-/* 新卡加入順序：依分類比例交錯（5:2:1:1:1），避免一開始全是學術單字 */
+/* 新卡隨機抽取：各分類先洗牌，再依比例交錯（5:2:1:1:1），避免一開始全是學術單字 */
+function shuffleArr(arr) {
+for (var i = arr.length - 1; i > 0; i--) {
+var j = Math.floor(Math.random() * (i + 1));
+var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+}
+return arr;
+}
 var NEW_ORDER = (function () {
 var pools = CATS.map(function (cat) {
-return CARDS.filter(function (c) { return c.cat === cat.key;}).map(function (c) { return c.i;});
+return shuffleArr(CARDS.filter(function (c) { return c.cat === cat.key;}).map(function (c) { return c.i;}));
 });
 var weights = [5, 2, 1, 1, 1];
 var pos = [0, 0, 0, 0, 0];
@@ -1274,6 +1281,7 @@ else hint.textContent = "目前朗讀聲音：" + current.name + "（" + current
           var idx = NEW_ORDER[k];
           if (!entryOf(CARDS[idx])) fresh.push(idx);
         }
+        shuffleArr(due);
         today.queue = due.concat(fresh);
         today.total = today.queue.length;
         today.done = 0;
@@ -1313,7 +1321,7 @@ else hint.textContent = "目前朗讀聲音：" + current.name + "（" + current
         var e = entryOf(card);
         document.getElementById("today-meta-left").innerHTML =
           "剩 <strong>" + today.queue.length + "</strong> 張" +
-          (e ? "（複習）" : "（新卡）");
+          (e ? "（複習）" : "（新卡）") + " · 隨機抽卡";
         document.getElementById("today-meta-right").textContent =
           today.total > 0 ? "本輪已完成 " + today.done + " / " + today.total : "";
         document.getElementById("today-progress").style.width =
@@ -1362,7 +1370,7 @@ else hint.textContent = "目前朗讀聲音：" + current.name + "（" + current
       });
 
       /* ===== 自由練習 ===== */
-      var free = { cat: "all", query: "", order: [], pos: 0, shuffled: false, flip: null };
+      var free = { cat: "all", query: "", order: [], pos: 0, shuffled: true, flip: null };
       function filteredCards(cat, query) {
         var q = query.trim().toLowerCase();
         return CARDS.filter(function (c) {
@@ -1428,11 +1436,10 @@ else hint.textContent = "目前朗讀聲音：" + current.name + "（" + current
         renderFree();
       });
       document.getElementById("free-shuffle").addEventListener("click", function () {
-        free.shuffled = !free.shuffled;
-        this.setAttribute("aria-pressed", String(free.shuffled));
-        var current = free.order.length ? CARDS[free.order[free.pos]].term : null;
-        rebuildFree(free.shuffled ? null : current);
-        toast(free.shuffled ? "已隨機洗牌" : "回到原本順序");
+        free.shuffled = true;
+        this.setAttribute("aria-pressed", "true");
+        rebuildFree(null);
+        toast("已重新隨機抽卡，本輪不重複");
       });
       var freeSearchTimer = null;
       document.getElementById("free-search").addEventListener("input", function () {
