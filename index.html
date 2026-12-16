@@ -9,50 +9,52 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
         color-scheme: light dark;
-        --bg: #edf0f2;
+        --bg: #F4F6F5;
         --surface: #ffffff;
-        --surface-2: #f4f7f8;
-        --ink: #17242f;
-        --muted: #5d6d7a;
-        --line: #d7dfe5;
-        --accent: #0b7285;
+        --surface-2: #EDF1F0;
+        --ink: #1E2B3A;
+        --muted: #5E6B76;
+        --line: #D5DCDF;
+        --accent: #1F6F63;
         --accent-ink: #ffffff;
-        --amber: #9c5f0a;
-        --coral: #cf4a26;
-        --green: #14784f;
-        --shadow: 0 14px 34px rgba(23, 36, 47, 0.13), 0 2px 8px rgba(23, 36, 47, 0.08);
-        --cat-academic: #4c5fd5;
-        --cat-collocation: #0b7285;
-        --cat-speaking: #9c5f0a;
-        --cat-writing: #8e44ad;
-        --cat-topic: #14784f;
+        --amber: #5E6B76;
+        --coral: #B3403A;
+        --green: #1F6F63;
+        --today: #F3E07A;
+        --shadow: 0 14px 34px rgba(30, 43, 58, 0.10), 0 2px 8px rgba(30, 43, 58, 0.06);
+        --cat-academic: #1E2B3A;
+        --cat-collocation: #1F6F63;
+        --cat-speaking: #5E6B76;
+        --cat-writing: #33465A;
+        --cat-topic: #2E7D6B;
         --radius: 18px;
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #0e141a;
-          --surface: #18212a;
-          --surface-2: #1f2a35;
-          --ink: #e9eff4;
-          --muted: #97a9b8;
-          --line: #2b3844;
-          --accent: #35aec4;
-          --accent-ink: #08222a;
-          --amber: #e5a44a;
-          --coral: #f07a55;
-          --green: #3ec98c;
+          --bg: #16202B;
+          --surface: #1E2B3A;
+          --surface-2: #243447;
+          --ink: #EDF2F1;
+          --muted: #A7B4BE;
+          --line: #33465A;
+          --accent: #3FA08F;
+          --accent-ink: #0E1B18;
+          --amber: #A7B4BE;
+          --coral: #E08A82;
+          --green: #3FA08F;
+          --today: #F3E07A;
           --shadow: 0 14px 34px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.35);
-          --cat-academic: #8b9bff;
-          --cat-collocation: #35aec4;
-          --cat-speaking: #e5a44a;
-          --cat-writing: #c48ae0;
-          --cat-topic: #3ec98c;
+          --cat-academic: #C9D6E2;
+          --cat-collocation: #3FA08F;
+          --cat-speaking: #A7B4BE;
+          --cat-writing: #9FB4C9;
+          --cat-topic: #5FB8A4;
         }
       }
       * { box-sizing: border-box; }
@@ -71,14 +73,14 @@
 
       header.hero { padding: 8px 2px 4px; }
       .hero h1 {
-        font-family: "Noto Serif TC", serif;
+        font-family: "Noto Sans TC", sans-serif;
         font-size: clamp(1.55rem, 5.4vw, 2.3rem);
         font-weight: 900;
         margin: 0 0 6px;
         letter-spacing: 0.01em;
       }
       .hero h1 .en {
-        font-family: "Newsreader", serif;
+        font-family: "Source Serif 4", serif;
         font-weight: 600;
         color: var(--accent);
       }
@@ -99,14 +101,16 @@
         text-align: center;
       }
       .stat .num {
-        font-family: "Newsreader", serif;
+        font-family: "Source Serif 4", serif;
         font-size: 1.5rem;
         font-weight: 700;
         line-height: 1.15;
         font-variant-numeric: tabular-nums;
       }
       .stat .lbl { font-size: 0.78rem; color: var(--muted); }
-      .stat.hot .num { color: var(--coral); }
+      .stat.hot, .stat.today-mark { background: var(--today); border-color: transparent; }
+      .stat.hot .num, .stat.today-mark .num { color: #1E2B3A; }
+      .stat.hot .lbl, .stat.today-mark .lbl { color: #1E2B3A; }
       .stat.good .num { color: var(--green); }
 
       .banner {
@@ -152,8 +156,8 @@
         padding: 0 0.32em;
         margin-left: 0.3em;
         border-radius: 999px;
-        background: var(--coral);
-        color: #fff;
+        background: var(--today);
+        color: #1E2B3A;
         font-size: 0.74rem;
         line-height: 1.5;
         vertical-align: 0.12em;
@@ -288,7 +292,7 @@
       .cat-tag .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--card-cat, var(--accent)); }
       .stage-tag { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
       .term {
-        font-family: "Newsreader", Georgia, serif;
+        font-family: "Source Serif 4", Georgia, serif;
         font-weight: 600;
         font-size: clamp(2rem, 8vw, 3.1rem);
         line-height: 1.18;
@@ -306,7 +310,7 @@
         margin: 6px 0 14px;
       }
       .example {
-        font-family: "Newsreader", Georgia, serif;
+        font-family: "Source Serif 4", Georgia, serif;
         font-size: 1.18rem;
         line-height: 1.5;
         margin: 0 0 4px;
@@ -386,7 +390,7 @@
         text-align: center;
         box-shadow: var(--shadow);
       }
-      .empty-box h2 { font-family: "Noto Serif TC", serif; margin: 0 0 8px; font-size: 1.4rem; }
+      .empty-box h2 { font-family: "Noto Sans TC", sans-serif; margin: 0 0 8px; font-size: 1.4rem; }
       .empty-box p { color: var(--muted); margin: 0 auto 16px; max-width: 30em; }
       .empty-box .nav-row { max-width: 420px; margin: 0 auto; }
 
@@ -409,7 +413,7 @@
         width: 100%;
       }
       .lib-item .t {
-        font-family: "Newsreader", Georgia, serif;
+        font-family: "Source Serif 4", Georgia, serif;
         font-weight: 600;
         font-size: 1.12rem;
         line-height: 1.3;
@@ -450,7 +454,7 @@
         margin-bottom: 14px;
       }
       .card-box h2 {
-        font-family: "Noto Serif TC", serif;
+        font-family: "Noto Sans TC", sans-serif;
         font-size: 1.15rem;
         margin: 0 0 12px;
       }
@@ -507,7 +511,7 @@
       .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
       .btn.danger { color: var(--coral); border-color: var(--coral); background: var(--surface); }
       .curve-line {
-        font-family: "Newsreader", serif;
+        font-family: "Source Serif 4", serif;
         font-size: 1.02rem;
         text-align: center;
         padding: 12px 8px;
@@ -537,7 +541,7 @@
         width: 100%;
         box-shadow: var(--shadow);
       }
-      .modal h2 { margin: 0 0 10px; font-size: 1.2rem; font-family: "Noto Serif TC", serif; }
+      .modal h2 { margin: 0 0 10px; font-size: 1.2rem; font-family: "Noto Sans TC", sans-serif; }
       .modal p { color: var(--muted); margin: 0 0 18px; font-size: 0.95rem; }
       .modal .btn-row { justify-content: flex-end; }
 
@@ -572,7 +576,7 @@
       }
     </style>
   <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b7285">
+<meta name="theme-color" content="#F4F6F5">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -592,7 +596,7 @@
 
       <div class="stats-strip" aria-label="學習概況">
         <div class="stat hot"><div class="num" id="stat-due">–</div><div class="lbl">今日待複習</div></div>
-        <div class="stat"><div class="num" id="stat-new">–</div><div class="lbl">今日新卡</div></div>
+        <div class="stat today-mark"><div class="num" id="stat-new">–</div><div class="lbl">今日新卡</div></div>
         <div class="stat"><div class="num" id="stat-learning">–</div><div class="lbl">學習中</div></div>
         <div class="stat good"><div class="num" id="stat-mastered">–</div><div class="lbl">已熟練</div></div>
       </div>
